@@ -9,7 +9,8 @@ const app = express();
 // Middleware
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../frontend')));
+const frontendPath = path.join(process.cwd(), 'frontend');
+app.use(express.static(frontendPath));
 
 // API Routes
 app.use('/api/auth',      require('./routes/auth'));
@@ -25,7 +26,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'OK', app: 'Fuel Now' })
 
 // Serve frontend for all non-API routes
 app.use((req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/index.html'));
+    res.sendFile(path.join(frontendPath, 'index.html'));
 });
 
 // Global error handler

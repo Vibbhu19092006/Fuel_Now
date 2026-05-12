@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Now - Admin Dashboard</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <a class="navbar-brand" href="../index.html">⛽ <span>Fuel Now</span> <span style="font-size:.75rem;color:#94a3b8;font-weight:400">Admin</span></a>
+    <div class="nav-user">
+        <span>👤 <span id="admin-name"></span></span>
+        <button class="btn btn-sm btn-danger" onclick="adminLogout()">Logout</button>
+    </div>
+</nav>
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-item active" data-section="dashboard" onclick="loadSection('dashboard')">
+            <span class="icon">📊</span> Dashboard
+        </div>
+        <div class="sidebar-item" data-section="users" onclick="loadSection('users')">
+            <span class="icon">👥</span> Users
+        </div>
+        <div class="sidebar-item" data-section="orders" onclick="loadSection('orders')">
+            <span class="icon">📦</span> Orders
+        </div>
+        <div class="sidebar-item" data-section="delivery" onclick="loadSection('delivery')">
+            <span class="icon">🚚</span> Delivery
+        </div>
+        <div class="sidebar-item" data-section="inventory" onclick="loadSection('inventory')">
+            <span class="icon">🛢️</span> Inventory
+        </div>
+        <div class="sidebar-item" data-section="payments" onclick="loadSection('payments')">
+            <span class="icon">💳</span> Payments
+        </div>
+        <div class="sidebar-item" data-section="feedback" onclick="loadSection('feedback')">
+            <span class="icon">💬</span> Feedback
+        </div>
+        <div class="sidebar-item" data-section="reports" onclick="loadSection('reports')">
+            <span class="icon">📈</span> Reports
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- ---- DASHBOARD ---- -->
+        <div id="section-dashboard" class="admin-section">
+            <h2 class="section-title">📊 Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info"><h4 id="stat-orders">-</h4><p>Total Orders</p></div>
+                </div>
+                <div class="stat-card" style="border-color:var(--success)">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info"><h4 id="stat-revenue">-</h4><p>Total Revenue</p></div>
+                </div>
+                <div class="stat-card" style="border-color:var(--info)">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info"><h4 id="stat-users">-</h4><p>Total Users</p></div>
+                </div>
+                <div class="stat-card" style="border-color:var(--warning)">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-info"><h4 id="stat-pending">-</h4><p>Pending Orders</p></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3>⛽ Fuel Performance</h3></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Fuel</th><th>Orders</th><th>Litres Sold</th><th>Revenue</th><th>Rank</th></tr></thead>
+                        <tbody id="fuel-breakdown"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- USERS ---- -->
+        <div id="section-users" class="admin-section hidden">
+            <h2 class="section-title">👥 User Management</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Orders / Spent</th><th>Action</th></tr></thead>
+                        <tbody id="users-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- ORDERS ---- -->
+        <div id="section-orders" class="admin-section hidden">
+            <h2 class="section-title">📦 Order Management</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Customer</th><th>Fuel / Qty</th><th>Amount</th><th>Date</th><th>Status</th><th>Payment</th><th>Update</th></tr></thead>
+                        <tbody id="admin-orders-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- DELIVERY ---- -->
+        <div id="section-delivery" class="admin-section hidden">
+            <h2 class="section-title">🚚 Delivery Management</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Order</th><th>Customer</th><th>Fuel</th><th>Driver</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="delivery-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- INVENTORY ---- -->
+        <div id="section-inventory" class="admin-section hidden">
+            <h2 class="section-title">🛢️ Inventory Management</h2>
+            <div id="inventory-cards" class="features-grid"></div>
+        </div>
+
+        <!-- ---- PAYMENTS ---- -->
+        <div id="section-payments" class="admin-section hidden">
+            <h2 class="section-title">💳 Payment Records</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Customer</th><th>Order</th><th>Amount</th><th>Mode</th><th>Status</th><th>Date</th></tr></thead>
+                        <tbody id="admin-payments-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- FEEDBACK ---- -->
+        <div id="section-feedback" class="admin-section hidden">
+            <h2 class="section-title">💬 Customer Feedback</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Customer</th><th>Order</th><th>Rating</th><th>Category</th><th>Comment</th></tr></thead>
+                        <tbody id="admin-feedback-tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- ---- REPORTS ---- -->
+        <div id="section-reports" class="admin-section hidden">
+            <h2 class="section-title">📈 Reports</h2>
+
+            <div id="report-summary"></div>
+
+            <div class="card mt-2">
+                <div class="card-header"><h3>Order Report</h3></div>
+                <div class="form-row" style="margin-bottom:1rem">
+                    <div class="form-group">
+                        <label>From Date</label>
+                        <input type="date" id="report-from" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>To Date</label>
+                        <input type="date" id="report-to" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="report-status" class="form-control">
+                            <option value="">All</option>
+                            <option>pending</option><option>confirmed</option>
+                            <option>delivered</option><option>cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end">
+                        <button class="btn btn-primary" onclick="filterOrderReport()">Generate Report</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Customer</th><th>Fuel</th><th>Qty</th><th>Amount</th><th>Status</th><th>Payment</th></tr></thead>
+                        <tbody id="report-orders-tbody">
+                            <tr><td colspan="7" class="text-center text-muted">Click "Generate Report" to load data</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuel Now - Fuel Delivery Portal</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<!-- Dynamic Background Elements -->
+<div class="bg-layer">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ============================================================
+     AUTH SECTION
+     ============================================================ -->
+<div id="auth-section" class="auth-page">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <h1>⛽ Fuel Now</h1>
+            <p>Fast & Reliable Fuel Delivery</p>
+        </div>
+        <div class="auth-tabs">
+            <div class="auth-tab active" data-tab="login">Sign In</div>
+            <div class="auth-tab" data-tab="register">Register</div>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            <p class="text-center text-sm text-muted mt-2">
+                Admin? Use admin@fuelnow.com / Admin@123
+            </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="tel" id="reg-phone" class="form-control" placeholder="9876543210" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="reg-email" class="form-control" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" class="form-control" placeholder="Min 6 characters" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea id="reg-address" class="form-control" rows="2" placeholder="Your default address"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+    </div>
+</div>
+
+<!-- ============================================================
+     APP SECTION
+     ============================================================ -->
+<div id="app-section" class="hidden">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a class="navbar-brand" href="#" onclick="showPage('home')">⛽ <span>Fuel Now</span></a>
+        <div class="navbar-nav">
+            <span class="nav-link" data-page="home">Home</span>
+            <span class="nav-link" data-page="order">Order Fuel</span>
+            <span class="nav-link" data-page="orders">My Orders</span>
+            <span class="nav-link" data-page="track">Track</span>
+            <span class="nav-link" data-page="payments">Payments</span>
+            <span class="nav-link" data-page="feedback">Feedback</span>
+        </div>
+        <div id="nav-auth-btns" class="flex gap-1">
+            <button class="btn btn-outline btn-sm" onclick="showAuth()">Login</button>
+        </div>
+        <div id="nav-user-info" class="nav-user hidden">
+            <span>👤 <span id="nav-user-name"></span></span>
+            <button class="btn btn-sm btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <!-- ---- HOME PAGE ---- -->
+    <div id="page-home" class="page active">
+        <div class="hero">
+            <h1>Fuel Delivered to Your <span>Doorstep</span></h1>
+            <p>Order Petrol, Diesel, or CNG online. Fast, safe, and reliable delivery across the city.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="showPage('order')" style="font-size:1rem;padding:.75rem 2rem">⛽ Order Now</button>
+                <button class="btn btn-outline" onclick="showPage('track')" style="font-size:1rem;padding:.75rem 2rem;color:#fff;border-color:#fff">📍 Track Order</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>Why Choose Fuel Now?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get fuel delivered within 2-4 hours of placing your order</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📍</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track your delivery driver live on the map</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Easy Payments</h3>
+                    <p>Pay online, offline, or cash on delivery</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Secure & Safe</h3>
+                    <p>Certified delivery personnel and quality-checked fuel</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---- ORDER FUEL PAGE ---- -->
+    <div id="page-order" class="page" style="max-width:800px;margin:2rem auto;padding:0 1rem">
+        <h2 class="section-title">⛽ Order Fuel</h2>
+
+        <div class="card">
+            <div class="card-header"><h3>Select Fuel Type</h3></div>
+            <div id="fuel-cards" class="fuel-grid">
+                <div class="spinner"></div>
+            </div>
+        </div>
+
+        <div class="card mt-2">
+            <div class="card-header"><h3>Order Details</h3></div>
+            <form id="order-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Quantity (Litres)</label>
+                        <input type="number" id="order-qty" class="form-control" min="1" max="500" placeholder="e.g. 20" required oninput="updateOrderTotal()">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Date</label>
+                        <input type="date" id="order-date" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Preferred Time</label>
+                        <select id="order-time" class="form-control">
+                            <option value="morning">Morning (8AM - 12PM)</option>
+                            <option value="afternoon">Afternoon (12PM - 4PM)</option>
+                            <option value="evening">Evening (4PM - 8PM)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Mode</label>
+                        <select id="order-payment" class="form-control">
+                            <option value="cod">Cash on Delivery</option>
+                            <option value="online">Online Payment</option>
+                            <option value="offline">Offline</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Delivery Address</label>
+                    <textarea id="order-address" class="form-control" rows="2" placeholder="Full delivery address with pincode" required></textarea>
+                </div>
+                <div class="card" style="background:#fff7ed;border:2px solid var(--primary);margin-bottom:1rem">
+                    <div class="flex" style="justify-content:space-between;align-items:center">
+                        <span class="fw-bold">Total Amount:</span>
+                        <span class="fw-bold" style="font-size:1.4rem;color:var(--primary)" id="order-total">₹0.00</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" style="font-size:1rem;padding:.85rem">🛒 Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ---- MY ORDERS PAGE ---- -->
+    <div id="page-orders" class="page" style="padding:2rem">
+        <h2 class="section-title">📦 My Orders</h2>
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th><th>Fuel</th><th>Qty</th><th>Amount</th>
+                            <th>Delivery Date</th><th>Status</th><th>Payment</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <tr><td colspan="8" class="text-center"><div class="spinner"></div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---- TRACKING PAGE ---- -->
+    <div id="page-track" class="page" style="padding:2rem;max-width:900px;margin:0 auto">
+        <h2 class="section-title">📍 Order Tracking</h2>
+        <div id="tracking-container">
+            <div class="empty-state"><div class="icon">📦</div><p>No active orders to track</p></div>
+        </div>
+    </div>
+
+    <!-- ---- PAYMENTS PAGE ---- -->
+    <div id="page-payments" class="page" style="padding:2rem">
+        <h2 class="section-title">💳 Payment History</h2>
+        <div class="card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Order</th><th>Amount</th><th>Mode</th><th>Status</th><th>Date</th></tr>
+                    </thead>
+                    <tbody id="payments-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---- FEEDBACK PAGE ---- -->
+    <div id="page-feedback" class="page" style="padding:2rem;max-width:700px;margin:0 auto">
+        <div class="flex" style="justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+            <h2 class="section-title" style="margin:0">💬 My Feedback</h2>
+            <button class="btn btn-primary" onclick="openFeedback(null)">+ Give Feedback</button>
+        </div>
+        <div id="feedback-list"></div>
+    </div>
+
+</div><!-- end app-section -->
+
+<!-- ---- FEEDBACK MODAL ---- -->
+<div id="feedback-modal" class="modal-overlay hidden">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>⭐ Rate Your Experience</h3>
+            <button class="modal-close" onclick="document.getElementById('feedback-modal').classList.add('hidden')">✕</button>
+        </div>
+        <form id="feedback-form">
+            <div class="form-group">
+                <label>Rating</label>
+                <select id="fb-rating" class="form-control" required>
+                    <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ Good</option>
+                    <option value="3">⭐⭐⭐ Average</option>
+                    <option value="2">⭐⭐ Poor</option>
+                    <option value="1">⭐ Very Poor</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Category</label>
+                <select id="fb-category" class="form-control">
+                    <option value="delivery">Delivery</option>
+                    <option value="fuel_quality">Fuel Quality</option>
+                    <option value="app">App Experience</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Comment</label>
+                <textarea id="fb-comment" class="form-control" rows="3" placeholder="Share your experience..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+
+<script src="./js/api.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

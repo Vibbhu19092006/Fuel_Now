@@ -14,7 +14,8 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   backend:
-    build: ./backend
+    build: .
+    context: .
     container_name: fuelnow_backend
     restart: always
     ports:
